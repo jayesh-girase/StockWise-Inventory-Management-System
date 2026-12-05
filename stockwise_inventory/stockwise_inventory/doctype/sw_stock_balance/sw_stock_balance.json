@@ -1,0 +1,73 @@
+{
+ "doctype": "DocType",
+ "name": "SW Stock Balance",
+ "module": "StockWise Inventory",
+ "autoname": "format:SWBAL-{#####}",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "product",
+   "label": "Product",
+   "fieldtype": "Link",
+   "options": "SW Product",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_stock_in",
+   "label": "Total Stock In",
+   "fieldtype": "Int",
+   "default": "0"
+  },
+  {
+   "fieldname": "total_stock_out",
+   "label": "Total Stock Out",
+   "fieldtype": "Int",
+   "default": "0"
+  },
+  {
+   "fieldname": "available_stock",
+   "label": "Available Stock",
+   "fieldtype": "Int",
+   "default": "0"
+  },
+  {
+   "fieldname": "minimum_stock",
+   "label": "Minimum Stock",
+   "fieldtype": "Int",
+   "default": "0"
+  },
+  {
+   "fieldname": "stock_status",
+   "label": "Stock Status",
+   "fieldtype": "Select",
+   "options": "Available\nLow Stock\nOut of Stock"
+  },
+  {
+   "fieldname": "last_updated",
+   "label": "Last Updated",
+   "fieldtype": "Datetime"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "allow_rename": 1,
+ "track_changes": 1,
+ "field_order": [
+  "product",
+  "total_stock_in",
+  "total_stock_out",
+  "available_stock",
+  "minimum_stock",
+  "stock_status",
+  "last_updated"
+ ]
+}
